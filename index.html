@@ -118,7 +118,7 @@ footer{text-align:center;color:#ffd9d2;font-size:12px;letter-spacing:.12em;margi
 <div class="lights" id="li"></div>
 <div class="board"><img src="m/5027.jpg" alt=""><img src="m/5017.jpg" alt=""><img src="m/4923.jpg" alt=""></div>
 <div class="grid" id="g"></div>
-<footer>HECHO POR EMILIANO ♥</footer>
+<footer>Att: Emi ♥</footer>
 </div>
 <div class="modal" id="mo"><div class="card" id="cd"></div></div>
 <script src="data.js?v=4"></script>
@@ -149,10 +149,10 @@ if(!unlocked(d)){h+='<p class="lockmsg">Todavía no, princesa 🙈<br>Esta se ab
 else{(o.p||[]).forEach(p=>h+='<div class="pol"><img src="m/'+p+'.jpg" alt=""></div>');
 if(o.m)h+='<video src="m/'+o.m+'.mp4" controls playsinline preload="metadata"></video>';
 if(o.s)h+='<iframe src="https://open.spotify.com/embed/track/'+o.s+'" allow="autoplay; clipboard-write; encrypted-media" loading="lazy"></iframe>';
-if(o.a)h+='<div class="player" id="pl"><div class="lbl">🎙️ Un audio para ti, de Emiliano</div><div class="prow"><button class="pbtn" id="pp" aria-label="Reproducir">▶</button><div class="wave" id="wv">'+'<i></i>'.repeat(28)+'</div></div><div class="ptime"><span id="tc">0:00</span><span id="td">··</span></div><audio id="au" preload="metadata" playsinline><source src="m/'+o.a+'.m4a" type="audio/mp4"><source src="m/'+o.a+'.mp3" type="audio/mpeg"></audio></div>';
+if(o.a)h+='<div class="player" id="pl"><div class="lbl">🎙️ Un audio para ti · Att: Emi</div><div class="prow"><button class="pbtn" id="pp" aria-label="Reproducir">▶</button><div class="wave" id="wv">'+'<i></i>'.repeat(28)+'</div></div><div class="ptime"><span id="tc">0:00</span><span id="td">··</span></div><audio id="au" preload="metadata" playsinline><source src="m/'+o.a+'.m4a" type="audio/mp4"><source src="m/'+o.a+'.mp3" type="audio/mpeg"></audio></div>';
 if(o.t)h+='<p class="msg">'+o.t+'</p>';
 if(o.v)h+='<div class="vale"><b>VALE POR</b><p>'+o.v+'</p><span class="stamp">¡PROMETIDO!</span></div>';
-h+='<p class="sig">HECHO POR EMILIANO ♥</p>'}h+='</div>';
+h+='<p class="sig">Att: Emi ♥</p>'}h+='</div>';
 c.innerHTML=h;c.scrollTop=0;[...c.querySelectorAll('.body>*')].forEach((el,i)=>el.style.animationDelay=(.15+i*.12)+'s');
 c.style.animation='none';void c.offsetWidth;c.style.animation='';
 document.getElementById('mo').classList.add('on');if(o.a)player(o.a)}
