@@ -63,7 +63,7 @@ header p{font-family:Caveat,cursive;font-size:27px;color:#ffd9d2}
 .door.today .front{animation:glow 1.8s 1s infinite}
 @keyframes glow{50%{box-shadow:0 0 0 3px var(--gold),0 0 30px var(--gold2);transform:scale(1.05)}}
 @keyframes in{from{opacity:0;transform:translateY(18px) scale(.85)}to{opacity:1;transform:none}}
-.door.shake{animation:shake .45s}
+.door.shake .face{animation:shake .45s}
 @keyframes shake{20%,60%{transform:translateX(-5px) rotate(-3deg)}40%,80%{transform:translateX(5px) rotate(3deg)}}
 .modal{position:fixed;inset:0;background:#1a0408d9;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}
 .modal.on{display:flex}
@@ -136,8 +136,8 @@ DAYS.forEach(([d,o])=>{const b=document.createElement('button');const ul=unlocke
 b.className='door'+(d==31?' big':'')+(ul?'':' locked')+(ul&&seen.includes(d)?' open':'')+(today()===ds(d)?' today':'');
 const lab=d==31?'31 ✨ Final':d;
 b.innerHTML='<div class="face front"><div class="shine"></div>'+(ul?'':'<i class="lk">🔒</i>')+'<span>'+lab+'</span></div><div class="face back"><span>'+lab+'</span><em>'+icon(o)+'</em></div>';
-b.style.animationDelay=(d*28)+'ms';
-b.onclick=e=>{if(!unlocked(d)){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return openD(d,o)}
+b.style.animationDelay=(d*28)+'ms';b.addEventListener('animationend',e=>{if(e.animationName==='in'){b.style.animation='none';b.style.opacity='1'}});
+b.onclick=e=>{if(!unlocked(d)){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),500);return openD(d,o)}
 if(!b.classList.contains('open')){b.classList.add('open');if(!seen.includes(d)){seen.push(d);save();prog()}burst(e.clientX,e.clientY,d==31?60:28);setTimeout(()=>openD(d,o),650)}else openD(d,o)};
 g.appendChild(b)});
 function prog(){const n=seen.length;document.getElementById('pb').style.width=(n/31*100)+'%';document.getElementById('pt').textContent=n?n+' de 31 sorpresas abiertas':''}
